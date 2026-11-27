@@ -1,0 +1,199 @@
+import java.util.Scanner;
+
+public class Main {
+
+
+    //Comandos
+    private static final String CMD_INSTALL = "install";
+    private static final String CMD_ADD = "add";
+    private static final String CMD_REGISTER = "register";
+    private static final String CMD_PICKUP = "pickup";
+    private static final String CMD_RETURN = "return";
+    private static final String CMD_STATION = "station";
+    private static final String CMD_PAY = "pay";
+    private static final String CMD_TOP = "top";
+    private static final String CMD_EXIT = "exit";
+
+    //Mensagens: postos
+    private static final String MSG_STATION_CREATED = "Station %s is available with %d docking stations.%n";
+    private static final String MSG_STATION_EXISTS = "Station %s already exists.%n";
+    private static final String MSG_STATION_INVALID = "Station %s cannot be created with %d docking stations.%n";
+    private static final String MSG_STATION_NOT_FOUND = "Station %s not found.%n";
+    private static final String MSG_STATION_FULL = "Station %s is full.%n";
+    private static final String MSG_NO_DOCKS = "Station %s does not have available docks.%n";
+    private static final String MSG_STATION_NO_BIKES = "Station %s has no bikes.%n";
+    private static final String MSG_STATION_HEADER = "%s: %d/%d docks occupied.%n";
+    private static final String MSG_STATION_BIKE = "%s, %d%%.%n";
+
+    //Mensagens: bicicletas
+    private static final String MSG_BIKE_ADDED = "Station %s now has bike %s in one of its docking stations.%n";
+    private static final String MSG_BIKE_EXISTS = "Bike %s already exists.%n";
+    private static final String MSG_UNLOCKED = "Bike %s unlocked.%n";
+    private static final String MSG_NO_BIKE = "No bike available.%n";
+    private static final String MSG_RETURNED = "Bike returned. Cost: %s euros.%n";
+
+    //Mensagens: pessoas e dinheiro
+    private static final String MSG_USER_REGISTERED = "User %s successfully registered with balance %s euros.%n";
+    private static final String MSG_USER_EXISTS = "User %s already registered.%n";
+    private static final String MSG_USER_NOT_REGISTERED = "User %s not registered.%n";
+    private static final String MSG_USER_RIDING = "User %s already riding.%n";
+    private static final String MSG_USER_NOT_RIDING = "User %s is not riding.%n";
+    private static final String MSG_NO_BALANCE = "Insufficient balance.%n";
+    private static final String MSG_INVALID_AMOUNT = "Invalid amount %s euros.%n";
+    private static final String MSG_BALANCE = "%s has a balance of %s euros.%n";
+
+    //Mensagens: top e fim
+    private static final String MSG_NO_TRIPS = "No trips registered.%n";
+    private static final String MSG_TOP_LINE = "%s, %d, %d minutes.%n";
+    private static final String MSG_EXIT = "Application exited.%n";
+    private static final String MSG_INVALID = "Invalid command.%n";
+
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        GiraSystem system = new GiraSystem();
+        processCommands(input, system);
+    }
+
+    public static void processCommands(Scanner input, GiraSystem system) {
+        String command;
+        do {
+            command = input.next();
+            switch (command) {
+                case CMD_INSTALL -> processInstall(input, system);
+                case CMD_ADD -> processAdd(input, system);
+                case CMD_REGISTER -> processRegister(input, system);
+                case CMD_PICKUP -> processPickup(input, system);
+                case CMD_RETURN -> processReturn(input, system);
+                case CMD_STATION -> processStation(input, system);
+                case CMD_PAY -> processPay(input, system);
+                case CMD_TOP -> processTop(system);
+                case CMD_EXIT -> System.out.printf(MSG_EXIT);
+                default -> {
+                    input.nextLine();
+                    System.out.printf(MSG_INVALID);
+                }
+            }
+        } while (!command.equals(CMD_EXIT));
+    }
+
+
+    private static void processInstall(Scanner input, GiraSystem system) {
+        String name = input.next();
+        int numberPosts = input.nextInt();
+
+        if (system.hasStation(name)) {
+            System.out.printf(MSG_STATION_EXISTS, name);
+        } else if (numberPosts < 1) {
+            System.out.printf(MSG_STATION_INVALID,name,numberPosts);
+        } else {
+            system.addStation(name,numberPosts);
+            System.out.printf(MSG_STATION_CREATED, name, numberPosts);
+        }
+    }
+
+    private static void processAdd(Scanner input, GiraSystem system) {
+        String id = input.next();
+        String name = input.next();
+
+        if (system.hasBike(id)) {
+            System.out.printf(MSG_BIKE_EXISTS, id);
+        } else if (!system.hasStation(name)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, name);
+        } else if (system.hasFullStation(name)) {
+            System.out.printf(MSG_NO_DOCKS, name);
+        } else {
+            system.addBikeStation(id, name);
+            System.out.printf(MSG_BIKE_ADDED, name, id);
+        }
+    }
+
+    private static void processRegister(Scanner input, GiraSystem system) {
+
+        String name = input.next();
+        int money = input.nextInt();
+
+        if (system.hasUser(name)) {
+            System.out.printf(MSG_USER_EXISTS, name);
+        } else {
+            system.addUser(name);
+            System.out.printf(MSG_USER_REGISTERED, name, money);
+        }
+    }
+
+    private static void processPickup(Scanner input, GiraSystem system) {
+        String id = input.next();
+        String name = input.next();
+        int minute = input.nextInt();
+
+        if (!system.hasUser(name)) {
+            System.out.printf(MSG_USER_NOT_REGISTERED, name);
+        } else if (!system.hasStation(name)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, name);
+        } else if (system.hasUserHaveBike(name)) {
+            System.out.printf(MSG_USER_RIDING, name);
+        } else if (!system.hasMinumeMoney(name,minute)) {
+            System.out.printf(MSG_NO_BALANCE);
+        } else if (!system.hasBikeBattery(name)) {
+            System.out.printf(MSG_NO_BIKE);
+        } else {
+            system.pickupBike(id, name);
+        }
+    }
+
+    private static void processReturn(Scanner input, GiraSystem system) {
+        String name = input.next();
+        String id = input.next();
+        int minutes = input.nextInt();
+
+        if (!system.hasUser(name)) {
+            System.out.printf(MSG_USER_NOT_REGISTERED, name);
+        } else if (!system.hasStation(name)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, name);
+        } else if (!system.hasUserHaveBike(name)) {
+            System.out.printf(MSG_USER_NOT_RIDING, name);
+        } else if (system.hasStationFull(name)) {
+            System.out.printf(MSG_STATION_FULL, name);
+        } else {
+
+        }
+    }
+
+
+    private static void processStation(Scanner input, GiraSystem system) {
+        String name = input.next();
+        int minutes = input.nextInt();
+
+        if (!system.hasStation(name)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, name);
+        } else if (!system.hasBikeInStation(name)) {
+            System.out.printf(MSG_STATION_NO_BIKES, name);
+        } else {
+            system.updateBattery(name, minutes);
+            System.out.printf(MSG_STATION_HEADER, name, minutes);
+        }
+    }
+
+    private static void processPay(Scanner input, GiraSystem system) {
+        String id = input.next();
+        String name = input.next();
+        int balance = input.nextInt();
+
+        if (!system.hasUser(name)) {
+            System.out.printf(MSG_USER_NOT_REGISTERED, name);
+        } else if (!system.hasStation(name)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, name);
+        } else if (!system.hasUserHaveBike(name)) {
+            System.out.printf(MSG_USER_RIDING, name);
+        } else if (!system.hasStationFull(name)) {
+            System.out.printf(MSG_STATION_FULL);
+        } else {
+            system.pickupBike(id, name);
+        }
+    }
+
+
+    private static void processTop(GiraSystem system) {
+
+
+    }
+}
