@@ -11,7 +11,7 @@ public class GiraSystem {
     public GiraSystem() {
         stations = new Station[INITIAL_SIZE ];
         bikes = new Bike[INITIAL_SIZE ];
-        users = new User[INITIAL_SIZE ;
+        users = new User[INITIAL_SIZE ];
         bikeCount =0;
         userCount =0;
         postCont =0;
