@@ -3,18 +3,23 @@ public class GiraSystem {
     private Station[] stations;
     private Bike[] bikes;
     private User[] users;
-
-
+    private static final int INITIAL_SIZE = 10;
+    private int bikeCount;
+    private int userCount;
+    private int postCont;
 
     public GiraSystem() {
-        stations = new Station[numStations];
-        bikes = new Bike[numBikes];
-        users = new User[numUsers];
+        stations = new Station[INITIAL_SIZE ];
+        bikes = new Bike[INITIAL_SIZE ];
+        users = new User[INITIAL_SIZE ;
+        bikeCount =0;
+        userCount =0;
+        postCont =0;
     }
 
 
     public boolean hasStation(String name){
-        return false; // TODO
+
     }
 
 
@@ -64,8 +69,6 @@ public class GiraSystem {
 
     }
 
-
-
     public boolean hasStationFull(String name){
         return false; // TODO
     }
@@ -78,4 +81,21 @@ public class GiraSystem {
     public void updateBattery(String name, int minutes){
 
     }
+
+    private boolean isStationsFull(){
+
+    }
+
+    private void growStation(){
+
+    }
+
+    private void growBike(){
+
+    }
+    private void growUsers(){
+
+    }
+
+
 }
