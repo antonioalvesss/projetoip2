@@ -1,12 +1,13 @@
 public class GiraSystem {
 
+    private static final int INITIAL_SIZE = 10;
+    private static final int NOT_FOUND = -1;
     private Station[] stations;
     private Bike[] bikes;
     private User[] users;
-    private static final int INITIAL_SIZE = 10;
     private int bikeCount;
     private int userCount;
-    private int postCont;
+    private int postCount;
 
     public GiraSystem() {
         stations = new Station[INITIAL_SIZE ];
@@ -14,9 +15,8 @@ public class GiraSystem {
         users = new User[INITIAL_SIZE ;
         bikeCount =0;
         userCount =0;
-        postCont =0;
+        postCount =0;
     }
-
 
     public boolean hasStation(String name){
 
@@ -83,19 +83,31 @@ public class GiraSystem {
     }
 
     private boolean isStationsFull(){
-
+        return postCount== stations.length;
     }
 
     private void growStation(){
-
+        Station[] tmp = new Station[stations.length * 2 ];
+        for( int i = 0 ; i < postCount ; i++){
+            tmp[i] = stations[i];
+            stations = tmp;
+        }
     }
 
     private void growBike(){
-
+        Station[] tmp = new Station[bikes.length * 2 ];
+        for( int i = 0 ; i < bikeCount ; i++){
+            tmp[i] = bikes[i];
+            bikes = tmp;
+        }
     }
+
     private void growUsers(){
-
+        Station[] tmp = new Station[users.length * 2 ];
+        for( int i = 0 ; i < userCount ; i++){
+            tmp[i] = users[i];
+            users = tmp;
+        }
     }
-
 
 }
