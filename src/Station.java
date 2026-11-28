@@ -58,7 +58,13 @@ public class Station {
 
 
     public int bestBikeIndex(int minute) {
-        //TODO
+        int best = -1;
+        for (int i = 0; i < bikeCount; i++) {
+            if (bikes[i].isAvailable(minute) && (best == -1 || bikes[i].comesBefore(bikes[best], minute))) {
+                best = i;
+            }
+        }
+        return best;
     }
 
 
@@ -69,6 +75,12 @@ public class Station {
 
 
     public void sortBikes(int minute) {
-            //TODO
+        private int  searchStation(String name) {
+            for( int i = 0; i < stationCount; i++){
+                if( stations[i].getName().equals(name))
+                    return i;
+            }
+            return NOT_FOUND;
+        }
     }
 }

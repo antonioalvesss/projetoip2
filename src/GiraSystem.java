@@ -2,6 +2,8 @@ public class GiraSystem {
 
     private static final int INITIAL_SIZE = 10;
     private static final int NOT_FOUND = -1;
+    private static final int BLOCK_MINUTES = 45;
+    private static final int BLOCK_COST = 100;
     private Station[] stations;
     private Bike[] bikes;
     private User[] users;
@@ -89,21 +91,81 @@ public class GiraSystem {
         return users[searchUser(name)].getBalance();
     }
 
-    public String pickupBike(String userName, String stationName, int minute) {
-
+    public int capacity(String name){
+        return stations[searchStation(name)].getNumberPosts();
     }
 
-    public void updateBattery(String name, int minutes) {
+    public int occupiedDocks(String name){
+        return stations[searchStation(name)].getBikeCount();
+    }
 
+    public String pickupBike(String userName, String stationName, int minute) {
+        Station station = stations[searchStation(stationName)];
+        Bike bike = station.removeBike(station.bestBikeIndex(minute));
+        bike.startRide(minute);
+        users[searchUser(userName)].startRide(bike);
+        return bike.getId();
     }
 
     public int returnBike(String userName, String stationName, int  minutes){
-
+        User user = users[searchUser(userName)];
+        Bike bike = user.getBike();
+        int duration = minute - bike.getMinutesStart();
+        int cost = (duration + BLOCK_MINUTES - 1) / BLOCK_MINUTES * BLOCK_COST;
+        bike.endRide(minute);
+        stations[searchStation(stationName)].addBike(bike);
+        user.finishRide(duration, cost);
+        return cost;
     }
 
-   public iterator topUsers(){
-
+   public UserIterator topUsers(){
+       int max = maxTrips();
+       User[] top = new User[countUsersWithTrips(max)];
+       int n = 0;
+       for (int i = 0; i < userCount; i++) {
+           if (users[i].getTrips() == max) {
+               top[n++] = users[i];
+           }
+       }
+       sortUsers(top);
+       return new UserIterator(top, top.length);
    }
+
+   public BikeIterator stationBikes(String name, int minute){
+       return stations[searchStation(name)].bikeIterator(minute);
+   }
+
+    private int maxTrips() {
+        int max = 0;
+        for (int i = 0; i < userCount; i++) {
+            max = Math.max(max, users[i].getTrips());
+        }
+        return max;
+    }
+
+    private int countUsersWithTrips(int trips) {
+        int count = 0;
+        for (int i = 0; i < userCount; i++) {
+            if (users[i].getTrips() == trips) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private void sortUsers(User[] list) {
+        for (int i = 0; i < list.length - 1; i++) {
+            int best = i;
+            for (int j = i + 1; j < list.length; j++) {
+                if (list[j].comesBefore(list[best])) {
+                    best = j;
+                }
+            }
+            User tmp = list[i];
+            list[i] = list[best];
+            list[best] = tmp;
+        }
+    }
 
     private int  searchStation(String name) {
         for( int i = 0; i < stationCount; i++){

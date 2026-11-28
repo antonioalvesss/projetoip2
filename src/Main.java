@@ -152,7 +152,7 @@ public class Main {
             System.out.printf(MSG_STATION_NOT_FOUND, stationName);
         } else if (!system.hasUserHaveBike(userName)) {
             System.out.printf(MSG_USER_NOT_RIDING, userName);
-        } else if (system.hasStationFull(stationName)) {
+        } else if (system.hasFullStation(stationName)) {
             System.out.printf(MSG_STATION_FULL, stationName);
         } else {
             int cost = system.returnBike(userName, stationName, minutes);
