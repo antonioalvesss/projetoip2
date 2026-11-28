@@ -52,15 +52,24 @@ public class User {
     }
 
     public void startRide(Bike bike, int minute) {
-        // TODO
+        this.bike = bike;
+        bike.startRide(minute);
+        riding = true;
     }
 
-    public void endRide(int minute) {
-        // TODO
+
+    public int endRide(int minute) {
+        int duration = minute - bike.getMinutesStart();
+        int cost = ((duration - 1) / BLOCK_MINUTES + 1) * BLOCK_COST;
+        bike.endRide(minute);
+        balance -= cost;
+        tripCount++;
+        totalMinutes += duration;
+        riding = false;
+        return cost;
     }
 
     public boolean comesBefore(User other) {
         //TODO
-        return false;
     }
 }
