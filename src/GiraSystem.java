@@ -107,7 +107,7 @@ public class GiraSystem {
         return bike.getId();
     }
 
-    public int returnBike(String userName, String stationName, int  minutes){
+    public int returnBike(String userName, String stationName, int minute){
         User user = users[searchUser(userName)];
         Bike bike = user.getBike();
         int duration = minute - bike.getMinutesStart();

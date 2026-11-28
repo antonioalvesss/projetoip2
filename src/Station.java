@@ -60,8 +60,8 @@ public class Station {
     public int bestBikeIndex(int minute) {
         int best = -1;
         for (int i = 0; i < bikeCount; i++) {
-            if (bikes[i].isAvailable(minute) && (best == -1 || bikes[i].comesBefore(bikes[best], minute))) {
-                best = i;
+            if (bikes[i].isAvailable(minute)
+                    && (best == -1 || bikes[i].comesBefore(bikes[best], minute))) {
             }
         }
         return best;
@@ -72,15 +72,24 @@ public class Station {
         return bestBikeIndex(minute) != -1;
     }
 
+    
+    public BikeIterator bikeIterator(int minute) {
+        sortBikes(minute);
+        return new BikeIterator(bikes, bikeCount);
+    }
 
-
+    // Sorts the docked bikes with selection sort, using Bike.comesBefore.
     public void sortBikes(int minute) {
-        private int  searchStation(String name) {
-            for( int i = 0; i < stationCount; i++){
-                if( stations[i].getName().equals(name))
-                    return i;
+        for (int i = 0; i < bikeCount - 1; i++) {
+            int best = i;
+            for (int j = i + 1; j < bikeCount; j++) {
+                if (bikes[j].comesBefore(bikes[best], minute)) {
+                    best = j;
+                }
             }
-            return NOT_FOUND;
+            Bike tmp = bikes[i];
+            bikes[i] = bikes[best];
+            bikes[best] = tmp;
         }
     }
 }
