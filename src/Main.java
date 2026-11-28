@@ -102,98 +102,118 @@ public class Main {
         } else if (system.hasFullStation(name)) {
             System.out.printf(MSG_NO_DOCKS, name);
         } else {
-            system.addBikeStation(id, name);
+            system.addBike(id);
             System.out.printf(MSG_BIKE_ADDED, name, id);
         }
     }
 
     private static void processRegister(Scanner input, GiraSystem system) {
-
         String name = input.next();
         int money = input.nextInt();
-
+        if( money < 0 )
+            money = 0;
         if (system.hasUser(name)) {
             System.out.printf(MSG_USER_EXISTS, name);
         } else {
-            system.addUser(name);
-            System.out.printf(MSG_USER_REGISTERED, name, money);
+            system.addUser(name, money);
+            System.out.printf(MSG_USER_REGISTERED, name, formatMoney(money));
         }
     }
 
     private static void processPickup(Scanner input, GiraSystem system) {
-        String id = input.next();
-        String name = input.next();
+        String userName = input.next();
+        String stationName = input.next();
         int minute = input.nextInt();
 
-        if (!system.hasUser(name)) {
-            System.out.printf(MSG_USER_NOT_REGISTERED, name);
-        } else if (!system.hasStation(name)) {
-            System.out.printf(MSG_STATION_NOT_FOUND, name);
-        } else if (system.hasUserHaveBike(name)) {
-            System.out.printf(MSG_USER_RIDING, name);
-        } else if (!system.hasMinumeMoney(name,minute)) {
+        if (!system.hasUser(userName)) {
+            System.out.printf(MSG_USER_NOT_REGISTERED, userName);
+        } else if (!system.hasStation(stationName)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, stationName);
+        } else if (system.hasUserHaveBike(userName)) {
+            System.out.printf(MSG_USER_RIDING, userName);
+        } else if (!system.hasMinimumMoney(userName)) {
             System.out.printf(MSG_NO_BALANCE);
-        } else if (!system.hasBikeBattery(name)) {
+        } else if (!system.hasBikeBattery(stationName, minute)) {
             System.out.printf(MSG_NO_BIKE);
         } else {
-            system.pickupBike(id, name);
+            String bikeId =  system.pickupBike(userName, stationName, minute);
+            System.out.printf(MSG_UNLOCKED, bikeId);
         }
     }
 
     private static void processReturn(Scanner input, GiraSystem system) {
-        String name = input.next();
-        String id = input.next();
+        String userName = input.next();
+        String stationName = input.next();
         int minutes = input.nextInt();
 
-        if (!system.hasUser(name)) {
-            System.out.printf(MSG_USER_NOT_REGISTERED, name);
-        } else if (!system.hasStation(name)) {
-            System.out.printf(MSG_STATION_NOT_FOUND, name);
-        } else if (!system.hasUserHaveBike(name)) {
-            System.out.printf(MSG_USER_NOT_RIDING, name);
-        } else if (system.hasStationFull(name)) {
-            System.out.printf(MSG_STATION_FULL, name);
+        if (!system.hasUser(userName)) {
+            System.out.printf(MSG_USER_NOT_REGISTERED, userName);
+        } else if (!system.hasStation(stationName)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, stationName);
+        } else if (!system.hasUserHaveBike(userName)) {
+            System.out.printf(MSG_USER_NOT_RIDING, userName);
+        } else if (system.hasStationFull(stationName)) {
+            System.out.printf(MSG_STATION_FULL, stationName);
         } else {
-
+            int cost = system.returnBike(userName, stationName, minutes);
+            System.out.printf(MSG_RETURNED, formatMoney(cost));
         }
     }
 
-
     private static void processStation(Scanner input, GiraSystem system) {
-        String name = input.next();
+        String stationName = input.next();
         int minutes = input.nextInt();
 
-        if (!system.hasStation(name)) {
-            System.out.printf(MSG_STATION_NOT_FOUND, name);
-        } else if (!system.hasBikeInStation(name)) {
-            System.out.printf(MSG_STATION_NO_BIKES, name);
+        if (!system.hasStation(stationName)) {
+            System.out.printf(MSG_STATION_NOT_FOUND, stationName);
+        } else if (!system.hasBikeInStation(stationName)) {
+            System.out.printf(MSG_STATION_NO_BIKES, stationName);
         } else {
-            system.updateBattery(name, minutes);
-            System.out.printf(MSG_STATION_HEADER, name, minutes);
+            System.out.printf(MSG_STATION_HEADER, stationName, system.occupiedDocks(stationName), system.capacity(stationName));
+            BikeIterator it = system.stationBikes(stationName, minutes);
+            while(it.hasNext()) {
+                Bike bike = it.next();
+                System.out.printf(MSG_STATION_BIKE, bike.getId(), bike.batteryAt(minutes));
+            }
         }
     }
 
     private static void processPay(Scanner input, GiraSystem system) {
-        String id = input.next();
         String name = input.next();
-        int balance = input.nextInt();
+        int amount = input.nextInt();
 
         if (!system.hasUser(name)) {
             System.out.printf(MSG_USER_NOT_REGISTERED, name);
-        } else if (!system.hasStation(name)) {
-            System.out.printf(MSG_STATION_NOT_FOUND, name);
-        } else if (!system.hasUserHaveBike(name)) {
-            System.out.printf(MSG_USER_RIDING, name);
-        } else if (!system.hasStationFull(name)) {
-            System.out.printf(MSG_STATION_FULL);
+        } else if (amount <= 0) {
+            System.out.printf(MSG_INVALID_AMOUNT, formatMoney(amount));
         } else {
-            system.pickupBike(id, name);
+            system.changeBalance(name,amount);
+            System.out.printf(MSG_BALANCE, name, formatMoney(system.getBalance(name)));
         }
     }
 
 
     private static void processTop(GiraSystem system) {
-
-
+        if (!system.hasTrips()) {
+            System.out.printf(MSG_NO_TRIPS);
+        } else {
+            UserIterator it = system.topUsers();
+            while (it.hasNext()) {
+                User user = it.next();
+                System.out.printf(MSG_TOP_LINE, user.getName(), user.getTrips(), user.getMinutes());
+            }
+        }
     }
+
+    private static String formatMoney(int cents){
+        String sign = "";
+        if( cents < 0) {
+            sign =  "-";
+            cents = -cents;
+        }
+        int euros = cents / 100;
+        int rest = cents % 100;
+        return String.format("%s%d.%02d", sign , euros , rest );
+    }
+
 }

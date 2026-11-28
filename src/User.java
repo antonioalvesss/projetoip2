@@ -27,7 +27,7 @@ public class User {
         return balance;
     }
 
-    public int getTripCount() {
+    public int getTrips() {
         return tripCount;
     }
 

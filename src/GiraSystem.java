@@ -18,74 +18,78 @@ public class GiraSystem {
         stationCount = 0;
     }
 
-    private int  hasStation(String name) {
-        for( int i = 0; i < stationCount; i++){
-            if( stations[i].getName().equals(name))
-                return i;
-        }
-        return NOT_FOUND;
+    public boolean hasStation(String name) {
+        return searchStation(name) != NOT_FOUND;
     }
 
-    private int  hasUser(String name) {
-        for( int i = 0; i < userCount; i++){
-            if( users[i].getName().equals(name))
-                return i;
-        }
-        return NOT_FOUND;
+    public boolean hasUser(String name) {
+        return searchUser(name) != NOT_FOUND;
     }
 
-    private int  hasBike(String id) {
-        for( int i = 0; i < bikeCount; i++){
-            if( bikes[i].getId().equals(id))
-                return i;
-        }
-        return NOT_FOUND;
+    public boolean hasBike(String id) {
+        return searchBike(id) != NOT_FOUND;
     }
-
 
     public boolean hasFullStation(String name) {
-        return false; // TODO
+        return stations[searchStation(name)].isFull();
     }
 
     public boolean hasUserHaveBike(String name) {
-        return false; // TODO
+        return users[searchUser(name)].isRiding();
     }
 
-    public boolean hasMinumeMoney(String name, int minute) {
-        return false; // TODO
+    public boolean hasMinimumMoney(String name) {
+        return users[searchUser(name)].hasEnoughBalance();
     }
 
-
-    public boolean hasBikeBattery(String name) {
-        return false; // TODO
+    public boolean hasBikeBattery(String stationName, int minute){
+        return stations[searchStation(stationName)].hasAvailableBike(minute);
     }
 
-    public boolean hasStationFull(String name) {
-        return false; // TODO
+    public boolean hasBikeInStation(String stationName) {
+        return !stations[searchStation(stationName)].isEmpty();
     }
 
-    public boolean hasBikeInStation(String name) {
-        return false; // TODO
+    public boolean hasTrips(){
+       boolean found = false;
+       for( int i = 0; i < userCount && !found; i++){
+           found = users[i].getTrips() > 0;
+       }
+       return found;
     }
 
-    public void addStation(String name, int numberPosts) {
-
-
+    public void addStation(String stationName, int numberPosts) {
+        if( stationCount == stations.length){
+            growStation();
+        }
+        stations[stationCount++] = new Station(stationName,numberPosts);
     }
 
-
-    public void addBikeStation(String id, String name) {
-
+    public void addBike(String id, String stationName) {
+        if( bikeCount == bikes.length){
+            growBikes();
+        }
+        Bike bike = new Bike(id);
+        bikes[bikeCount++] = bike;
+        stations[searchStation(stationName)].addBike(bike);
     }
 
-
-    public void addUser(String name) {
-
+    public void addUser(String name,int money) {
+        if( userCount == users.length){
+            growUsers();
+        }
+        users[userCount++] = new User(name,money);
     }
 
+    public void changeBalance(String name, int money){
+        users[searchUser(name)].pay(money);
+    }
 
+    public int getBalance(String name){
+        return users[searchUser(name)].getBalance();
+    }
 
-    public void pickupBike(String id, String name) {
+    public String pickupBike(String userName, String stationName, int minute) {
 
     }
 
@@ -93,9 +97,36 @@ public class GiraSystem {
 
     }
 
+    public int returnBike(String userName, String stationName, int  minutes){
 
-    private boolean isStationsFull() {
-        return stationCount == stations.length;
+    }
+
+   public iterator topUsers(){
+
+   }
+
+    private int  searchStation(String name) {
+        for( int i = 0; i < stationCount; i++){
+            if( stations[i].getName().equals(name))
+                return i;
+        }
+        return NOT_FOUND;
+    }
+
+    private int  searchUser(String name) {
+        for( int i = 0; i < userCount; i++){
+            if( users[i].getName().equals(name))
+                return i;
+        }
+        return NOT_FOUND;
+    }
+
+    private int  searchBike(String id) {
+        for( int i = 0; i < bikeCount; i++){
+            if( bikes[i].getId().equals(id))
+                return i;
+        }
+        return NOT_FOUND;
     }
 
     private void growStation() {
@@ -121,5 +152,4 @@ public class GiraSystem {
         }
         users = tmp;
     }
-
 }
