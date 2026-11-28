@@ -27,4 +27,35 @@ public class Bike {
     public String getId() {
         return id;
     }
+
+    public int batteryAt(int minute) {
+        return battery + Math.min(MAX_BATTERY - battery, minute - minutesStart);
+    }
+
+
+    public boolean isAvailable(int minute) {
+        return batteryAt(minute) >= MIN_BATTERY;
+    }
+
+
+    public void startRide(int minute) {
+        battery = batteryAt(minute);
+        minutesStart = minute;
+    }
+
+
+    public void endRide(int minute) {
+        int duration = minute - minutesStart;
+        battery = Math.max(0, battery - duration / MINUTES_PER_PERCENT);
+        minutesStart = minute;
+    }
+
+
+    public boolean comesBefore(Bike other, int minute) {
+        int current = batteryAt(minute);
+        int otherBattery = other.batteryAt(minute);
+        return current > otherBattery ||
+                (current == otherBattery && id.compareTo(other.id) < 0);
+
+    }
 }
