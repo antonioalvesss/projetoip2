@@ -7,107 +7,121 @@ public class GiraSystem {
     private User[] users;
     private int bikeCount;
     private int userCount;
-    private int postCount;
+    private int stationCount;
 
     public GiraSystem() {
-        stations = new Station[INITIAL_SIZE ];
-        bikes = new Bike[INITIAL_SIZE ];
-        users = new User[INITIAL_SIZE ];
-        bikeCount =0;
-        userCount =0;
-        postCount =0;
+        stations = new Station[INITIAL_SIZE];
+        bikes = new Bike[INITIAL_SIZE];
+        users = new User[INITIAL_SIZE];
+        bikeCount = 0;
+        userCount = 0;
+        stationCount = 0;
     }
 
-    public boolean hasStation(String name){
+    private int  hasStation(String name) {
+        for( int i = 0; i < stationCount; i++){
+            if( stations[i].getName().equals(name))
+                return i;
+        }
+        return NOT_FOUND;
+    }
 
+    private int  hasUser(String name) {
+        for( int i = 0; i < userCount; i++){
+            if( users[i].getName().equals(name))
+                return i;
+        }
+        return NOT_FOUND;
+    }
+
+    private int  hasBike(String id) {
+        for( int i = 0; i < bikeCount; i++){
+            if( bikes[i].getId().equals(id))
+                return i;
+        }
+        return NOT_FOUND;
     }
 
 
-    public void addStation(String name,int numberPosts){
-
-
-    }
-
-    public boolean hasBike(String id){
+    public boolean hasFullStation(String name) {
         return false; // TODO
     }
 
-    public boolean  hasFullStation(String name){
+    public boolean hasUserHaveBike(String name) {
         return false; // TODO
     }
 
-
-    public void  addBikeStation(String id, String name){
-
-    }
-
-
-    public boolean  hasUser(String name){
-        return false; // TODO
-    }
-
-    public void  addUser(String name){
-
-    }
-
-    public boolean hasUserHaveBike(String name){
-        return false; // TODO
-    }
-
-
-    public boolean  hasMinumeMoney(String name,int minute){
+    public boolean hasMinumeMoney(String name, int minute) {
         return false; // TODO
     }
 
 
-    public boolean hasBikeBattery(String name){
+    public boolean hasBikeBattery(String name) {
         return false; // TODO
     }
 
-
-    public void   pickupBike(String id, String name){
-
-    }
-
-    public boolean hasStationFull(String name){
+    public boolean hasStationFull(String name) {
         return false; // TODO
     }
 
-
-    public boolean hasBikeInStation(String name){
+    public boolean hasBikeInStation(String name) {
         return false; // TODO
     }
 
-    public void updateBattery(String name, int minutes){
+    public void addStation(String name, int numberPosts) {
+
 
     }
 
-    private boolean isStationsFull(){
-        return postCount== stations.length;
+
+
+
+    public void addBikeStation(String id, String name) {
+
     }
 
-    private void growStation(){
-        Station[] tmp = new Station[stations.length * 2 ];
-        for( int i = 0 ; i < postCount ; i++){
+
+    public void addUser(String name) {
+
+    }
+
+
+
+    public void pickupBike(String id, String name) {
+
+    }
+
+    public void updateBattery(String name, int minutes) {
+
+    }
+
+
+    private boolean isStationsFull() {
+        return stationCount == stations.length;
+    }
+
+    private void growStation() {
+        Station[] tmp = new Station[stations.length * 2];
+        for (int i = 0; i < stationCount; i++) {
             tmp[i] = stations[i];
-            stations = tmp;
         }
+        stations = tmp;
     }
 
-    private void growBike(){
-        Station[] tmp = new Station[bikes.length * 2 ];
-        for( int i = 0 ; i < bikeCount ; i++){
+    private void growBikes() {
+        Bike[] tmp = new Bike[bikes.length * 2];
+        for (int i = 0; i < bikeCount; i++) {
             tmp[i] = bikes[i];
-            bikes = tmp;
         }
+        bikes = tmp;
     }
 
-    private void growUsers(){
-        Station[] tmp = new Station[users.length * 2 ];
-        for( int i = 0 ; i < userCount ; i++){
+    private void growUsers() {
+        User[] tmp = new User[users.length * 2];
+        for (int i = 0; i < userCount; i++) {
             tmp[i] = users[i];
-            users = tmp;
         }
+        users = tmp;
     }
 
 }

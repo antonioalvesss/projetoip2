@@ -12,4 +12,6 @@ public class Station {
         bikes = new Bike[numberPosts];
         bikeCount = 0;
     }
+
+
 }
