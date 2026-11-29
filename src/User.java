@@ -70,6 +70,7 @@ public class User {
     }
 
     public boolean comesBefore(User other) {
-        //TODO
+        return totalMinutes > other.totalMinutes
+                || (totalMinutes == other.totalMinutes && name.compareTo(other.name) < 0);
     }
 }

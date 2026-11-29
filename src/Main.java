@@ -102,7 +102,7 @@ public class Main {
         } else if (system.hasFullStation(name)) {
             System.out.printf(MSG_NO_DOCKS, name);
         } else {
-            system.addBike(id);
+            system.addBike(id, name);
             System.out.printf(MSG_BIKE_ADDED, name, id);
         }
     }
@@ -200,7 +200,7 @@ public class Main {
             UserIterator it = system.topUsers();
             while (it.hasNext()) {
                 User user = it.next();
-                System.out.printf(MSG_TOP_LINE, user.getName(), user.getTrips(), user.getMinutes());
+                System.out.printf(MSG_TOP_LINE, user.getName(), user.getTrips(), user.getTotalMinutes());
             }
         }
     }

@@ -62,6 +62,7 @@ public class Station {
         for (int i = 0; i < bikeCount; i++) {
             if (bikes[i].isAvailable(minute)
                     && (best == -1 || bikes[i].comesBefore(bikes[best], minute))) {
+                best = i;
             }
         }
         return best;

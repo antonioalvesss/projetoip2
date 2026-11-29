@@ -102,19 +102,14 @@ public class GiraSystem {
     public String pickupBike(String userName, String stationName, int minute) {
         Station station = stations[searchStation(stationName)];
         Bike bike = station.removeBike(station.bestBikeIndex(minute));
-        bike.startRide(minute);
-        users[searchUser(userName)].startRide(bike);
+        users[searchUser(userName)].startRide(bike, minute);
         return bike.getId();
     }
 
     public int returnBike(String userName, String stationName, int minute){
         User user = users[searchUser(userName)];
-        Bike bike = user.getBike();
-        int duration = minute - bike.getMinutesStart();
-        int cost = (duration + BLOCK_MINUTES - 1) / BLOCK_MINUTES * BLOCK_COST;
-        bike.endRide(minute);
-        stations[searchStation(stationName)].addBike(bike);
-        user.finishRide(duration, cost);
+        int cost = user.endRide(minute);
+        stations[searchStation(stationName)].addBike(user.getBike());
         return cost;
     }
 
