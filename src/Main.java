@@ -1,7 +1,14 @@
+// Nota: foi usada IA (Claude) como ferramenta de apoio: explicações, revisão e
+// sugestões de código em várias partes do projecto.
+// Grupo: 74290_XXXXX
+// Autores: Francisco Gaspar (74290) e António Alves (75003)
+
 import java.util.Scanner;
 
+/**
+ * Lê os comandos do sistema de bicicletas partilhadas GIRA e escreve os resultados.
+ */
 public class Main {
-
 
     //Comandos
     private static final String CMD_INSTALL = "install";
@@ -54,6 +61,12 @@ public class Main {
         processCommands(input, system);
     }
 
+    /**
+     * Lê e executa comandos até ao comando exit.
+     * @param input: o scanner com os comandos.
+     * @param system: o sistema onde os comandos são executados.
+     * @pre: input != null && system != null
+     */
     public static void processCommands(Scanner input, GiraSystem system) {
         String command;
         do {
@@ -77,6 +90,11 @@ public class Main {
     }
 
 
+    /**
+     * Executa o comando install: cria um posto, ou escreve o motivo pelo qual não o faz.
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processInstall(Scanner input, GiraSystem system) {
         String name = input.next();
         int numberPosts = input.nextInt();
@@ -91,6 +109,11 @@ public class Main {
         }
     }
 
+    /**
+     * Executa o comando add: cria uma bicicleta num posto, ou escreve o motivo pelo qual não o faz.
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processAdd(Scanner input, GiraSystem system) {
         String id = input.next();
         String name = input.next();
@@ -107,6 +130,11 @@ public class Main {
         }
     }
 
+    /**
+     * Executa o comando register: regista um utilizador (um saldo negativo passa a 0).
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processRegister(Scanner input, GiraSystem system) {
         String name = input.next();
         int money = input.nextInt();
@@ -120,6 +148,12 @@ public class Main {
         }
     }
 
+    /**
+     * Executa o comando pickup: desbloqueia a melhor bicicleta do posto para o utilizador,
+     * ou escreve o primeiro motivo pelo qual não o faz.
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processPickup(Scanner input, GiraSystem system) {
         String userName = input.next();
         String stationName = input.next();
@@ -141,6 +175,12 @@ public class Main {
         }
     }
 
+    /**
+     * Executa o comando return: arruma a bicicleta do utilizador no posto e escreve
+     * o custo, ou escreve o primeiro motivo pelo qual não o faz.
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processReturn(Scanner input, GiraSystem system) {
         String userName = input.next();
         String stationName = input.next();
@@ -160,6 +200,11 @@ public class Main {
         }
     }
 
+    /**
+     * Executa o comando station: escreve o estado do posto no minuto dado.
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processStation(Scanner input, GiraSystem system) {
         String stationName = input.next();
         int minutes = input.nextInt();
@@ -178,6 +223,11 @@ public class Main {
         }
     }
 
+    /**
+     * Executa o comando pay: adiciona dinheiro ao saldo de um utilizador.
+     * @param input: o scanner posicionado a seguir ao comando.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processPay(Scanner input, GiraSystem system) {
         String name = input.next();
         int amount = input.nextInt();
@@ -193,6 +243,10 @@ public class Main {
     }
 
 
+    /**
+     * Executa o comando top: escreve os utilizadores com mais viagens, ou que não há nenhuma.
+     * @param system: o sistema onde o comando é executado.
+     */
     private static void processTop(GiraSystem system) {
         if (!system.hasTrips()) {
             System.out.printf(MSG_NO_TRIPS);
@@ -205,6 +259,11 @@ public class Main {
         }
     }
 
+    /**
+     * Converte um valor em cêntimos para euros com duas casas decimais, por exemplo -50 dá -0.50.
+     * @param cents: o valor, em cêntimos.
+     * @return o valor em euros, como texto.
+     */
     private static String formatMoney(int cents){
         String sign = "";
         if( cents < 0) {
