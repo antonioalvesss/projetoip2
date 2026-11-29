@@ -53,17 +53,6 @@ public class Station {
     }
 
     /**
-     * Devolve a bicicleta na posição dada.
-     * @param index: a posição da bicicleta.
-     * @return a bicicleta nessa posição.
-     * @pre: 0 <= index < getBikeCount()
-     */
-    public Bike getBike(int index) {
-        return bikes[index];
-    }
-
-
-    /**
      * Indica se todas as docas estão ocupadas.
      * @return true se o posto não tiver docas livres; false no caso contrário.
      */

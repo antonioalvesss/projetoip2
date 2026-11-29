@@ -35,15 +35,6 @@ public class Bike {
 
 
     /**
-     * Devolve a bateria guardada na última mudança de estado da bicicleta.
-     * @return a percentagem de bateria na última mudança de estado.
-     */
-    public int getBattery() {
-        return battery;
-    }
-
-
-    /**
      * Devolve o identificador da bicicleta.
      * @return o identificador da bicicleta.
      */

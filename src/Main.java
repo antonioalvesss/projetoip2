@@ -1,12 +1,10 @@
-// Nota: foi usada IA (Claude) como ferramenta de apoio: explicações, revisão e
-// sugestões de código em várias partes do projecto.
-// Grupo: 74290_XXXXX
-// Autores: Francisco Gaspar (74290) e António Alves (75003)
-
 import java.util.Scanner;
 
 /**
+ * Grupo: 74290_75003
+ * Autores: Francisco Gaspar (74290) e António Alves (75003)
  * Lê os comandos do sistema de bicicletas partilhadas GIRA e escreve os resultados.
+ * Nota: foi usada IA (Claude) como ferramenta de apoio: explicações, revisão e sugestões de código em várias partes do projecto.
  */
 public class Main {
 

@@ -8,8 +8,6 @@ public class GiraSystem {
 
     private static final int INITIAL_SIZE = 10;
     private static final int NOT_FOUND = -1;
-    private static final int BLOCK_MINUTES = 45;
-    private static final int BLOCK_COST = 100;
     private Station[] stations;
     private Bike[] bikes;
     private User[] users;
